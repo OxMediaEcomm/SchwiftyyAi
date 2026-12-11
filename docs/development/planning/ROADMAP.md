@@ -140,5 +140,6 @@ v1 shipped as 0.1.0 and has been refined through 0.3.0. v2 work follows the READ
 | Bundled specialist agents | AGENT-01 to AGENT-05, PKG-03 | PR #6 |
 | Next.js in build mode | BUILD-05 | PR #7 |
 | Full guides for more stacks (React + Vite, Astro) | - | Not started |
-| Schwiftyy Pro (extra modes, cloud memory sync) | - | Scoping |
+| Pro: memory sync across machines (free, git-based) | SYNC-01 to SYNC-04 | PR #8 |
+| Pro: extra modes (ship, debug, roast, deploy) | - | Next |
 | Schwiftyy Teams (shared config + memory) | - | Scoping |

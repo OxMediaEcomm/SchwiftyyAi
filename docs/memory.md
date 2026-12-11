@@ -39,6 +39,15 @@ Schwiftyy can read and write these two folders without asking you every time. A 
 
 > *"Last time you were getting started. Next action was: wire the contact form to the backend. Picking up there?"*
 
+## Sync across machines (free)
+
+Run `/schwiftyy:memory sync` and Schwiftyy connects your global memory folder to a **private** git repo you own (he can create one with the GitHub CLI, or you paste a URL). After that it's automatic: he pulls when a Claude Code session starts and pushes in the background after writing memory. No Schwiftyy server, no account, no cost.
+
+- On another machine, run the same command and choose "joining". Anything already there is backed up first, never overwritten.
+- If two machines change the same line, local memory is kept and he tells you; running the command again merges both sides with you.
+- He refuses public repos and URLs with passwords or tokens in them.
+- Project memory (`.schwiftyy/` in each project) isn't synced this way; it travels with the project.
+
 ## Rules that keep memory useful instead of bloated
 
 - **Writes happen at milestones, not every message:** a plan is made, a decision is locked ("use Supabase"), a concept is taught, the session wraps. If your session dies mid-way you lose at most one step.

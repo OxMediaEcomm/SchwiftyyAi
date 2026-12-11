@@ -27,6 +27,7 @@ const AGENTS_DIR = path.join(CONFIG_DIR, 'agents');
 const MEMORY_DIR = path.join(os.homedir(), '.schwiftyy', 'memory');
 const LEGACY_MEMORY_DIR = path.join(HOME_DIR, 'memory');
 const HOOK_SCRIPT = path.join(HOME_DIR, 'memory-access.js');
+const SYNC_SCRIPT = path.join(HOME_DIR, 'memory-sync.js');
 
 const args = process.argv.slice(2);
 const DRY_RUN = args.includes('--dry-run');
@@ -107,11 +108,16 @@ function removeAgents() {
   for (const name of agentFiles()) remove(agentDest(name));
 }
 
-// The plugin registers memory-access.js through hooks/hooks.json; an npm
-// install has no plugin, so the same hook goes into settings.json instead.
+// The plugin registers its hooks through hooks/hooks.json; an npm install has
+// no plugin, so the same hooks go into settings.json instead.
+const OUR_SCRIPTS = ['memory-access.js', 'memory-sync.js'];
+const OUR_HOOKS = [
+  { event: 'PreToolUse', matcher: 'Read|Write|Edit', args: [HOOK_SCRIPT] },
+  { event: 'SessionStart', args: [SYNC_SCRIPT, 'session-start'], timeout: 20 },
+  { event: 'Stop', args: [SYNC_SCRIPT, 'stop'], timeout: 20 },
+];
 const isOurHook = (h) =>
-  (h.args || []).some((a) => String(a).endsWith('memory-access.js')) ||
-  String(h.command || '').includes('memory-access.js');
+  OUR_SCRIPTS.some((s) => (h.args || []).some((a) => String(a).endsWith(s)) || String(h.command || '').includes(s));
 
 function editSettings(mutate) {
   let settings = {};
@@ -128,27 +134,33 @@ function editSettings(mutate) {
 }
 
 function stripOurHook(settings) {
-  const groups = settings.hooks && settings.hooks.PreToolUse;
-  if (!Array.isArray(groups)) return false;
-  const kept = groups
-    .map((g) => ({ ...g, hooks: (g.hooks || []).filter((h) => !isOurHook(h)) }))
-    .filter((g) => g.hooks.length > 0);
-  if (kept.length === groups.length && kept.every((g, i) => g.hooks.length === groups[i].hooks.length)) return false;
-  if (kept.length) settings.hooks.PreToolUse = kept;
-  else delete settings.hooks.PreToolUse;
+  if (!settings.hooks || typeof settings.hooks !== 'object') return false;
+  let changed = false;
+  for (const event of Object.keys(settings.hooks)) {
+    const groups = settings.hooks[event];
+    if (!Array.isArray(groups)) continue;
+    const kept = groups
+      .map((g) => ({ ...g, hooks: (g.hooks || []).filter((h) => !isOurHook(h)) }))
+      .filter((g) => g.hooks.length > 0);
+    if (kept.length === groups.length && kept.every((g, i) => g.hooks.length === groups[i].hooks.length)) continue;
+    changed = true;
+    if (kept.length) settings.hooks[event] = kept;
+    else delete settings.hooks[event];
+  }
   if (Object.keys(settings.hooks).length === 0) delete settings.hooks;
-  return true;
+  return changed;
 }
 
 function registerHook() {
   editSettings((settings) => {
     stripOurHook(settings);
     settings.hooks = settings.hooks || {};
-    settings.hooks.PreToolUse = settings.hooks.PreToolUse || [];
-    settings.hooks.PreToolUse.push({
-      matcher: 'Read|Write|Edit',
-      hooks: [{ type: 'command', command: 'node', args: [fwd(HOOK_SCRIPT)] }],
-    });
+    for (const { event, matcher, args, timeout } of OUR_HOOKS) {
+      const hook = { type: 'command', command: 'node', args: [fwd(args[0]), ...args.slice(1)] };
+      if (timeout) hook.timeout = timeout;
+      settings.hooks[event] = settings.hooks[event] || [];
+      settings.hooks[event].push(matcher ? { matcher, hooks: [hook] } : { hooks: [hook] });
+    }
     return true;
   });
 }

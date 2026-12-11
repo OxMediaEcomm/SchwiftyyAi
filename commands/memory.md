@@ -1,7 +1,7 @@
 ---
 description: View and edit your Schwiftyy memory — per-project and global layers
 allowed-tools: Read, Write, Edit, Bash
-argument-hint: "[show | clear | edit]"
+argument-hint: "[show | clear | edit | sync]"
 ---
 
 ## Schwiftyy paths
@@ -37,6 +37,10 @@ Then: "Want to edit something? Tell me which layer (project or profile) and what
 
 Show exact change before writing: "I'm about to update [field] from [old] → [new]. Good?"
 Write only on confirmation. Never silent-edit memory.
+
+## Sync Flow ($ARGUMENTS = "sync")
+
+Follow `$SCHWIFTYY_HOME/workflows/memory-sync.md`. It sets up or checks syncing your memory across machines through a private git repo.
 
 ## Clear Flow ($ARGUMENTS = "clear")
 

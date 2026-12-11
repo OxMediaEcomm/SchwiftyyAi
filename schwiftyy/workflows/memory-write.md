@@ -11,6 +11,7 @@ Milestone-gated writes to `.schwiftyy/memory.md`. Do NOT write on every message 
 | User makes a decision ("use Supabase", "go with FastAPI") | Append to `## Decisions Made` |
 | Concept explained (teach mode) | Append concept name to `## What Was Taught` |
 | User asks a question we can't answer now | Append to `## Open Threads` |
+| Decision or rule that applies to the whole team | Ask before adding it to `.schwiftyy/team.md` (see `$SCHWIFTYY_HOME/workflows/team.md`) |
 | Session wraps up | Update `## Last Session` (max 5 bullets) + `## Next Action` (single most important next step) |
 
 ## Write Rules

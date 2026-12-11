@@ -142,4 +142,4 @@ v1 shipped as 0.1.0 and has been refined through 0.3.0. v2 work follows the READ
 | Full guides for more stacks (React + Vite, Astro) | - | Not started |
 | Pro: memory sync across machines (free, git-based) | SYNC-01 to SYNC-04 | PR #8 |
 | Pro: extra modes (ship, debug, roast, deploy) | - | Next |
-| Schwiftyy Teams (shared config + memory) | - | Scoping |
+| Teams: shared team file (free, git-based) | TEAM-01 to TEAM-05 | PR #9 |

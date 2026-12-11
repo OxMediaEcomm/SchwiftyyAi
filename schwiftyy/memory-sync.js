@@ -58,9 +58,16 @@ function pull(dir) {
   return 'failed'; // offline, auth, empty remote: try again next session
 }
 
+// Memory must come back byte-for-byte on every machine. Without this, git's
+// core.autocrlf (on by default for many Windows installs) rewrites line
+// endings on checkout and every machine sees "changes" nobody made.
+const ATTRIBUTES = '* -text\n';
+
 /** Commit any local change. Returns true if a commit was made. */
 function commit(dir) {
   if (!isSynced(dir)) return false;
+  const attrs = path.join(dir, '.gitattributes');
+  if (!fs.existsSync(attrs)) fs.writeFileSync(attrs, ATTRIBUTES);
   if (!tryGit(dir, ['add', '-A']).ok) return false;
   if (tryGit(dir, ['diff', '--cached', '--quiet']).ok) return false; // nothing staged
   return tryGit(dir, [...AUTHOR, 'commit', '--quiet', '-m', `memory update ${new Date().toISOString()}`]).ok;

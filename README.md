@@ -99,6 +99,10 @@ Alright, pick your poison:
   [optimize]  your code's probably bad, let me fix it
   [teach]     slow mode, big explanations
   [chat]      just wanna talk? fine
+  [debug]     something's broken, let's catch it
+  [roast]     full audit, graded. you asked for it
+  [ship]      is it ready to go live?
+  [deploy]    get it out of the garage
   [memory]    see what I remember about you
 ```
 
@@ -110,6 +114,10 @@ Or skip the menu and call a mode directly:
 | **`/schwiftyy:optimize`** `[path]` | 🔪 Surgical. Blunt. | Scans in impact order: **security → performance → code quality**. For each issue: name it, say why it matters, show the fix, move on. Announces every edit before making it. Ends with what's actually *good* |
 | **`/schwiftyy:teach`** `<topic>` | 🐢 Slow. Patient. | Plain-English concept → weird analogy → "make sense so far?" → *then* code → line-by-line walkthrough. Calibrates depth to your skill level. Won't re-teach what you already learned |
 | **`/schwiftyy:chat`** `<anything>` | 🛋️ Relaxed. Tangents allowed. | Freeform. Loads your project memory so it feels like talking to someone who knows what you're working on. C-420 lore may occur |
+| **`/schwiftyy:debug`** `<the error>` | 🔍 Forensic. Calm. | Gets the exact error → reproduces it → reads the stack trace with you → tests one hypothesis at a time → states the root cause in one sentence → smallest fix → proves it → teaches the lesson. No trying random fixes |
+| **`/schwiftyy:roast`** `[path]` | 🎤 Savage, then sincere. | Sends all three specialists in parallel and hands back a graded report card (Security, Design, Durability, Code quality) with the findings behind every grade and the top 3 fixes. Changes nothing |
+| **`/schwiftyy:ship`** `[url]` | 🛃 Customs inspector. | Pre-launch gate: build, secrets, forms, meta, links, images, accessibility, privacy policy / cookie banner / refunds only when they apply. BLOCK / WARN / PASS / NOT CHECKED, and "ship it" only with zero blockers |
+| **`/schwiftyy:deploy`** `[host]` | 🚀 Flight instructor. | Picks a host for your stack, gets the code on GitHub, lists every env var you need to set, proves the URL answers, walks you through a custom domain. Asks before anything public; never touches your passwords |
 | **`/schwiftyy:memory`** `[show|clear|edit|sync|team]` | 🔮 Stoned oracle. | Reads back both memory layers. Edit or wipe entries, and he always shows you the exact change and asks before writing |
 
 **Specialists:** Schwiftyy brings backup. `optimize` sends a **security scout** (and a **design critic** if you have a front end) to comb the project in parallel, and `build` offers a **stress tester** when you're about to ship. They're read-only: they report, Schwiftyy explains what they found and asks before fixing anything.
@@ -146,7 +154,7 @@ There's no custom model and no server. **Schwiftyy is Claude** (or whatever mode
 - [x] Tone mode that persists across sessions
 - [x] Bundled specialist agents (security scout, design critic, stress tester)
 - [x] Memory sync across machines through your own private git repo (free, no server)
-- [ ] Extra dimensions: `ship`, `debug`, `roast`, `deploy` modes
+- [x] Extra dimensions: `debug`, `roast`, `ship`, `deploy` modes
 - [x] Teams: a shared `.schwiftyy/team.md` your whole team commits and follows (free)
 
 Got an idea? [Open a portal request](../../issues/new/choose).

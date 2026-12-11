@@ -136,6 +136,21 @@ These are what make Schwiftyy worth installing. Every v1 requirement maps to a p
 | TEAM-04 | `.gitignore` uses `.schwiftyy/*` + `!.schwiftyy/team.md`; a folder-level `.schwiftyy/` line is replaced with confirmation |
 | TEAM-05 | Team file writes need a yes, add rather than rewrite, attribute entries, and never contain secrets |
 
+### New Dimensions (v2)
+
+| ID | Requirement |
+|----|-------------|
+| DEBUG-01 | `/schwiftyy:debug` investigates instead of guessing and teaches the method |
+| DEBUG-02 | Evidence, reproduce, read the trace, ranked hypotheses tested one at a time, one-sentence root cause, smallest fix, proven by re-running, temporary logging removed |
+| ROAST-01 | `/schwiftyy:roast` runs all three specialists in parallel and changes no project files |
+| ROAST-02 | A report card graded by a fixed rubric (A-F per category, overall capped by the worst), every grade below A names its cause |
+| SHIP-01 | `/schwiftyy:ship` is a pre-launch gate that reports, doesn't fix unasked, and isn't legal advice |
+| SHIP-02 | BLOCK / WARN / PASS / NOT CHECKED checklist; legal items scale with what the site does; nothing unverified is marked PASS |
+| SHIP-03 | Verdict line first; "ship it" only with zero BLOCKs; knowingly accepted blockers are recorded as accepted, not passed |
+| DEPLOY-01 | `/schwiftyy:deploy` gets a project live step by step; anything public or account-bound needs an explicit yes |
+| DEPLOY-02 | Host recommended by stack, with a warning when the app writes to local files on a serverless host |
+| DEPLOY-03 | Env vars are listed by name for the user to set; Schwiftyy never asks for or stores secrets; "live" means a verified 200 |
+
 ### Specialist Agents (v2)
 
 | ID | Requirement |

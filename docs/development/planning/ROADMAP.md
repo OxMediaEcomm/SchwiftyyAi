@@ -139,7 +139,7 @@ v1 shipped as 0.1.0 and has been refined through 0.3.0. v2 work follows the READ
 | Tone mode persists across sessions | CHAR-05 follow-up | PR #5 |
 | Bundled specialist agents | AGENT-01 to AGENT-05, PKG-03 | PR #6 |
 | Next.js in build mode | BUILD-05 | PR #7 |
-| Full guides for more stacks (React + Vite, Astro) | - | Not started |
+| Full guides for more stacks (React + Vite, Astro) | BUILD-06, BUILD-07 | PR #11 |
 | Pro: memory sync across machines (free, git-based) | SYNC-01 to SYNC-04 | PR #8 |
 | Pro: extra modes (debug, roast, ship, deploy) | DEBUG/ROAST/SHIP/DEPLOY | PR #10 |
 | Teams: shared team file (free, git-based) | TEAM-01 to TEAM-05 | PR #9 |

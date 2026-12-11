@@ -110,7 +110,7 @@ Or skip the menu and call a mode directly:
 | **`/schwiftyy:optimize`** `[path]` | 🔪 Surgical. Blunt. | Scans in impact order: **security → performance → code quality**. For each issue: name it, say why it matters, show the fix, move on. Announces every edit before making it. Ends with what's actually *good* |
 | **`/schwiftyy:teach`** `<topic>` | 🐢 Slow. Patient. | Plain-English concept → weird analogy → "make sense so far?" → *then* code → line-by-line walkthrough. Calibrates depth to your skill level. Won't re-teach what you already learned |
 | **`/schwiftyy:chat`** `<anything>` | 🛋️ Relaxed. Tangents allowed. | Freeform. Loads your project memory so it feels like talking to someone who knows what you're working on. C-420 lore may occur |
-| **`/schwiftyy:memory`** `[show|clear|edit]` | 🔮 Stoned oracle. | Reads back both memory layers. Edit or wipe entries, and he always shows you the exact change and asks before writing |
+| **`/schwiftyy:memory`** `[show|clear|edit|sync]` | 🔮 Stoned oracle. | Reads back both memory layers. Edit or wipe entries, and he always shows you the exact change and asks before writing |
 
 **Specialists:** Schwiftyy brings backup. `optimize` sends a **security scout** (and a **design critic** if you have a front end) to comb the project in parallel, and `build` offers a **stress tester** when you're about to ship. They're read-only: they report, Schwiftyy explains what they found and asks before fixing anything.
 
@@ -145,7 +145,8 @@ There's no custom model and no server. **Schwiftyy is Claude** (or whatever mode
 - [ ] Full guides for more stacks (React + Vite, Astro…)
 - [x] Tone mode that persists across sessions
 - [x] Bundled specialist agents (security scout, design critic, stress tester)
-- [ ] **Schwiftyy Pro:** extra dimensions (modes), cloud memory sync across machines
+- [x] Memory sync across machines through your own private git repo (free, no server)
+- [ ] Extra dimensions: `ship`, `debug`, `roast`, `deploy` modes
 - [ ] **Schwiftyy Teams:** shared config + memory across a team
 
 Got an idea? [Open a portal request](../../issues/new/choose).

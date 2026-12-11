@@ -117,6 +117,15 @@ These are what make Schwiftyy worth installing. Every v1 requirement maps to a p
 |----|-------------|
 | BUILD-05 | Build mode detects Next.js (`next` in package.json or `next.config.*`) and follows `schwiftyy/stacks/nextjs.md`: version-aware (15/16), server-first, Server Actions with validation, `NEXT_PUBLIC_` secret warnings, `npm run build` before a phase is done. Recommends Next.js for empty-folder apps |
 
+### Memory Sync (v2, "Pro")
+
+| ID | Requirement |
+|----|-------------|
+| SYNC-01 | `/schwiftyy:memory sync` connects global memory to a user-owned git repo; no Schwiftyy server |
+| SYNC-02 | Setup refuses public repos and credential-bearing URLs; creates a private repo via `gh` when available |
+| SYNC-03 | Hooks pull on SessionStart and commit + background-push on Stop; no-op when not set up, never prompt, time out, silent except on conflict |
+| SYNC-04 | Conflicts never lose data: local memory is kept, and the sync command merges both sides with the user's confirmation |
+
 ### Specialist Agents (v2)
 
 | ID | Requirement |

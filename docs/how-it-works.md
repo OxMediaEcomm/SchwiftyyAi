@@ -90,6 +90,8 @@ A command's `allowed-tools` only covers the reply where you typed the command. M
 
 [`schwiftyy/memory-access.js`](../schwiftyy/memory-access.js) is a `PreToolUse` hook that approves **Read / Write / Edit inside exactly two folders**: `~/.schwiftyy/` and the current project's `.schwiftyy/`. Anything else, including `.gitignore`, your code and `../` tricks, gets no decision from the hook and goes through Claude Code's normal permission flow. The plugin registers it in [`hooks/hooks.json`](../hooks/hooks.json). The npm installer adds the same entry to your `settings.json` and removes it on uninstall.
 
+Optional sync adds two more hooks, both running [`schwiftyy/memory-sync.js`](../schwiftyy/memory-sync.js): `SessionStart` pulls, `Stop` commits and pushes in the background. They do nothing unless `~/.schwiftyy/memory` is a git repo (set up by `/schwiftyy:memory sync`), never prompt for credentials, time out, and stay silent unless a pull hits a conflict.
+
 Memory lives in your home folder rather than Claude Code's config folder on purpose: Claude Code treats the config folder as sensitive and asks before every write there, and no hook can approve past that.
 
 ## ⑤ The portal

@@ -86,8 +86,10 @@ if (/profile\.md|\$SCHWIFTYY_/.test(build())) fail('ollama/Modelfile mentions me
 
 // 6. The memory hook allows Schwiftyy's own memory files and nothing else.
 const hooks = JSON.parse(read('hooks/hooks.json'));
-const hookArgs = hooks.hooks?.PreToolUse?.[0]?.hooks?.[0]?.args || [];
-if (hookArgs[0] !== '${CLAUDE_PLUGIN_ROOT}/schwiftyy/memory-access.js') fail('hooks/hooks.json must run schwiftyy/memory-access.js');
+const hookArgs = (event) => hooks.hooks?.[event]?.[0]?.hooks?.[0]?.args || [];
+if (hookArgs('PreToolUse')[0] !== '${CLAUDE_PLUGIN_ROOT}/schwiftyy/memory-access.js') fail('hooks/hooks.json must run schwiftyy/memory-access.js');
+if (hookArgs('SessionStart').join(' ') !== '${CLAUDE_PLUGIN_ROOT}/schwiftyy/memory-sync.js session-start') fail('hooks/hooks.json must run memory-sync.js session-start on SessionStart');
+if (hookArgs('Stop').join(' ') !== '${CLAUDE_PLUGIN_ROOT}/schwiftyy/memory-sync.js stop') fail('hooks/hooks.json must run memory-sync.js stop on Stop');
 const { decide } = require('../schwiftyy/memory-access');
 const home = os.homedir();
 const proj = path.join(os.tmpdir(), 'proj');
@@ -138,6 +140,10 @@ try {
   const pre = settings.hooks?.PreToolUse || [];
   const ours = pre.filter((g) => g.hooks.some((h) => (h.args || []).some((a) => a.endsWith('memory-access.js'))));
   if (ours.length !== 1) fail(`install: expected exactly 1 memory hook in settings.json, found ${ours.length}`);
+  for (const [event, arg] of [['SessionStart', 'session-start'], ['Stop', 'stop']]) {
+    const n = (settings.hooks?.[event] || []).filter((g) => g.hooks.some((h) => (h.args || []).includes(arg))).length;
+    if (n !== 1) fail(`install: expected exactly 1 sync hook on ${event}, found ${n}`);
+  }
   if (settings.theme !== 'dark' || !pre.some((g) => g.matcher === 'Bash')) fail('install: clobbered existing settings.json content');
 
   const installed = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
@@ -159,6 +165,60 @@ try {
   fail(`install/uninstall threw: ${err.stderr?.toString() || err.message}`);
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
+}
+
+// 8. Memory sync round-trips between two "machines" through a bare remote.
+const sync = require('../schwiftyy/memory-sync');
+const syncTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'schwiftyy-sync-'));
+try {
+  const g = (cwd, ...a) => execFileSync('git', a, { cwd, stdio: 'pipe' }).toString().trim();
+  const remote = path.join(syncTmp, 'remote.git');
+  const a = path.join(syncTmp, 'a');
+  const b = path.join(syncTmp, 'b');
+  const put = (dir, name, text) => fs.writeFileSync(path.join(dir, name), text);
+  const get = (dir, name) => fs.readFileSync(path.join(dir, name), 'utf8');
+
+  // Not set up: every entry point is a no-op.
+  fs.mkdirSync(a);
+  if (sync.pull(a) !== 'off' || sync.commit(a) || sync.pushNow(a) !== 'off') fail('sync: should do nothing when memory is not a git repo');
+
+  g(syncTmp, 'init', '--bare', '-q', '-b', 'main', remote);
+  g(a, 'init', '-q', '-b', 'main');
+  g(a, 'remote', 'add', 'origin', remote);
+  put(a, 'profile.md', '---\nname: Test\ntone: chill\n---\n');
+  put(a, 'global.md', '## Projects\n- one\n\n## Cross-Project Patterns\n- p1\n');
+  if (!sync.commit(a)) fail('sync: first commit failed');
+  if (sync.commit(a)) fail('sync: committed with nothing changed');
+  if (sync.pushNow(a) !== 'pushed') fail('sync: first push failed');
+
+  g(syncTmp, 'clone', '-q', remote, b);
+  if (get(b, 'profile.md') !== get(a, 'profile.md')) fail('sync: second machine did not get memory byte-for-byte');
+  if (!fs.existsSync(path.join(b, '.gitattributes'))) fail('sync: .gitattributes (* -text) was not committed');
+
+  // Different files / different sections on each machine merge cleanly.
+  put(a, 'profile.md', '---\nname: Test\ntone: pro\n---\n');
+  sync.commit(a); sync.pushNow(a);
+  put(b, 'global.md', '## Projects\n- one\n- two\n\n## Cross-Project Patterns\n- p1\n');
+  sync.commit(b);
+  if (sync.pushNow(b) !== 'pushed') fail('sync: push after a clean rebase failed');
+  if (sync.pull(a) !== 'pulled' || !get(a, 'global.md').includes('- two') || !get(a, 'profile.md').includes('tone: pro')) fail('sync: edits from both machines did not merge');
+
+  // Same line changed on both: pull reports a conflict and keeps local memory untouched.
+  put(a, 'profile.md', '---\nname: Test\ntone: chill\n---\n');
+  sync.commit(a); sync.pushNow(a);
+  sync.pull(b);
+  put(b, 'profile.md', '---\nname: Renamed\ntone: pro\n---\n');
+  sync.commit(b);
+  put(a, 'profile.md', '---\nname: Other\ntone: pro\n---\n');
+  sync.commit(a); sync.pushNow(a);
+  const before = get(b, 'profile.md');
+  if (sync.pull(b) !== 'conflict') fail('sync: conflicting edits were not reported as a conflict');
+  if (get(b, 'profile.md') !== before) fail('sync: a conflict changed local memory');
+  if (fs.existsSync(path.join(b, '.git', 'rebase-merge')) || fs.existsSync(path.join(b, '.git', 'rebase-apply'))) fail('sync: left a rebase in progress');
+} catch (err) {
+  fail(`memory sync threw: ${err.stderr?.toString() || err.message}`);
+} finally {
+  fs.rmSync(syncTmp, { recursive: true, force: true });
 }
 
 if (failures.length) {

@@ -192,7 +192,8 @@ try {
   if (sync.pushNow(a) !== 'pushed') fail('sync: first push failed');
 
   g(syncTmp, 'clone', '-q', remote, b);
-  if (get(b, 'profile.md') !== get(a, 'profile.md')) fail('sync: second machine did not get memory');
+  if (get(b, 'profile.md') !== get(a, 'profile.md')) fail('sync: second machine did not get memory byte-for-byte');
+  if (!fs.existsSync(path.join(b, '.gitattributes'))) fail('sync: .gitattributes (* -text) was not committed');
 
   // Different files / different sections on each machine merge cleanly.
   put(a, 'profile.md', '---\nname: Test\ntone: pro\n---\n');

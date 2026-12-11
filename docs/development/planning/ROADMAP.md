@@ -6,11 +6,11 @@ Schwiftyy ships in 7 phases. Phase 1 builds the installable npm package scaffold
 
 ## Phases
 
-- [ ] **Phase 1: Package Scaffold** - npm package structure, installer script, file layout — `npx schwiftyy-cc@latest install` works
-- [ ] **Phase 2: Portal & Entry Command** - `/schwiftyy` command registered, portal animation plays, mode menu displayed
-- [ ] **Phase 3: Character & Identity** - Schwiftyy personality locked in, identity rule file installed, tone calibration implemented
-- [ ] **Phase 4: Build & Optimize Modes** - `/schwiftyy:build` and `/schwiftyy:optimize` fully functional with teaching explanations
-- [ ] **Phase 5: Teach & Chat Modes** - `/schwiftyy:teach` and `/schwiftyy:chat` functional, skill-level-aware
+- [x] **Phase 1: Package Scaffold** - npm package structure, installer script, file layout: `npx schwiftyy-cc@latest install` works
+- [x] **Phase 2: Portal & Entry Command** - `/schwiftyy` command registered, portal animation plays, mode menu displayed
+- [x] **Phase 3: Character & Identity** - Schwiftyy personality locked in, identity rule file installed, tone calibration implemented
+- [x] **Phase 4: Build & Optimize Modes** - `/schwiftyy:build` and `/schwiftyy:optimize` fully functional with teaching explanations
+- [x] **Phase 5: Teach & Chat Modes** - `/schwiftyy:teach` and `/schwiftyy:chat` functional, skill-level-aware
 - [x] **Phase 6: Memory System** - Two-layer memory (per-project + global), `/schwiftyy:memory` command, session continuity
 - [x] **Phase 7: npm Release Polish** - Package hardened, frontmatter validated, thin-command pattern enforced, published to npm
 
@@ -122,10 +122,23 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Package Scaffold | 0/TBD | Not started | - |
-| 2. Portal & Entry Command | 0/TBD | Not started | - |
-| 3. Character & Identity | 0/3 | Not started | - |
+| 1. Package Scaffold | done | Complete | 2026-04-17 (0.1.0) |
+| 2. Portal & Entry Command | 3/3 | Complete | 2026-04-17 (0.1.0) |
+| 3. Character & Identity | 3/3 | Complete | 2026-04-17 (0.1.0) |
 | 4. Build & Optimize Modes | 3/3 | Complete | 2026-04-16 |
 | 5. Teach & Chat Modes | 3/3 | Complete | 2026-04-16 |
 | 6. Memory System | 3/3 | Complete | 2026-04-17 |
 | 7. npm Release Polish | 2/2 | Complete | 2026-04-17 |
+
+## v2 (post-launch)
+
+v1 shipped as 0.1.0 and has been refined through 0.3.0. v2 work follows the README roadmap, one pull request per item:
+
+| Item | Requirements | Status |
+|------|--------------|--------|
+| Tone mode persists across sessions | CHAR-05 follow-up | PR #5 |
+| Bundled specialist agents | AGENT-01 to AGENT-05, PKG-03 | PR #6 |
+| Next.js in build mode | BUILD-05 | PR #7 |
+| Full guides for more stacks (React + Vite, Astro) | - | Not started |
+| Schwiftyy Pro (extra modes, cloud memory sync) | - | Scoping |
+| Schwiftyy Teams (shared config + memory) | - | Scoping |

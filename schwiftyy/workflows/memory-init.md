@@ -12,7 +12,7 @@ Ask the user 3 questions in Schwiftyy's voice, one at a time, waiting for each a
 
 1. "What's your name? I'm gonna remember it."
 2. "You a beginner, intermediate, or somewhere in between? No wrong answer — just helps me calibrate."
-3. "What are you usually building? Python/FastAPI, plain HTML, something else?"
+3. "What are you usually building? Next.js, Python/FastAPI, plain HTML, something else?"
 
 After all 3 answers, write `$SCHWIFTYY_MEMORY/profile.md`:
 ```

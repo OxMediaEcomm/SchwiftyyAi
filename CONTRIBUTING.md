@@ -23,7 +23,7 @@ See [docs/how-it-works.md](docs/how-it-works.md) for the full picture.
 
 1. **No runtime dependencies.** `npx` should install in seconds.
 2. **Thin commands.** If you're writing behavior in a command file, move it to a workflow.
-3. **Trace it.** New behavior gets a requirement ID in `.planning/REQUIREMENTS.md` (e.g. `BUILD-05`) and the workflow references it.
+3. **Trace it.** New behavior gets a requirement ID in `docs/development/planning/REQUIREMENTS.md` (e.g. `BUILD-05`) and the workflow references it.
 4. **Stay in character.** No "Certainly!", "Great question!", "I'd be happy to help", or "As an AI..." anywhere Schwiftyy speaks.
 5. **Never fabricate memory.** Anything touching memory must only write what actually happened.
 6. **Respect the 40-column portal.** Animation frames max 40 visible chars per line.
@@ -64,6 +64,12 @@ docs(readme): explain memory rotation
 3. Add per-mode voice calibration to `schwiftyy/identity.md` (then `npm run build:modelfile`)
 4. Add it to the menu + routing in `schwiftyy/workflows/entry-workflow.md`
 5. Add it to the README mode table
+
+## Adding a stack
+
+1. `schwiftyy/stacks/<stack>.md`: how to read the project, how to start from nothing (ask before scaffolding), the rules to build by, how to check it works, and a table of beginner mistakes
+2. Add a detection line to Stack Detection in `schwiftyy/workflows/build-workflow.md` that points at the guide
+3. Verify version-specific claims against the framework's current docs or a real project, not memory
 
 ## Adding a specialist
 

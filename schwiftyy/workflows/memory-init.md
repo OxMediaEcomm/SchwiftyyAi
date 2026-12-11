@@ -21,6 +21,7 @@ name: <answer 1>
 skill_level: <answer 2>
 preferred_stack: <answer 3>
 onboarded: <today ISO date>
+tone: <chill, or pro if the user already switched this session>
 ---
 ```
 

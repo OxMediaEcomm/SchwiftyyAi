@@ -9,8 +9,8 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const BASE_MODEL = process.env.SCHWIFTYY_BASE_MODEL || 'llama3.1:8b';
 
-// Sections that only make sense inside Claude Code (slash commands, tools).
-const CLAUDE_CODE_ONLY = ['Per-Mode Voice Calibration'];
+// Sections that only make sense inside Claude Code (slash commands, tools, memory files).
+const CLAUDE_CODE_ONLY = ['Per-Mode Voice Calibration', 'Tone Memory'];
 
 function build() {
   const identity = fs.readFileSync(path.join(ROOT, 'schwiftyy', 'identity.md'), 'utf8');

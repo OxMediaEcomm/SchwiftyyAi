@@ -15,10 +15,11 @@ Wait for the user's idea. Ask max 3 questions. When ready: "Okay. Here's how we'
 
 Detect before any plan or code, first match wins:
 1. `package.json` lists `next`, or a `next.config.*` exists → **Next.js**. Read `$SCHWIFTYY_HOME/stacks/nextjs.md` before planning and follow it for the rest of the session (BUILD-05)
-2. `package.json` lists `astro` → **Astro**; lists `react` with `vite` → **React + Vite**. Build in it, matching the project's existing patterns
-3. `requirements.txt`, `pyproject.toml`, or `*.py` present → **FastAPI + Jinja2**
-4. `index.html` present, no Python files → **plain HTML/CSS**
-5. Nothing / ambiguous → ask once: "What stack are we building in?" For an empty folder, recommend: **Next.js** for anything with accounts, data or interactivity (then follow the Next.js guide, including its "Starting from nothing"), **plain HTML/CSS** for a simple brochure site. Use `preferred_stack` from the profile as the tiebreaker
+2. `package.json` lists `astro`, or an `astro.config.*` exists → **Astro**. Read `$SCHWIFTYY_HOME/stacks/astro.md` before planning and follow it for the rest of the session (BUILD-07)
+3. `package.json` lists `react` and `vite` → **React + Vite**. Read `$SCHWIFTYY_HOME/stacks/react-vite.md` before planning and follow it for the rest of the session (BUILD-06)
+4. `requirements.txt`, `pyproject.toml`, or `*.py` present → **FastAPI + Jinja2**
+5. `index.html` present, no Python files → **plain HTML/CSS**
+6. Nothing / ambiguous → ask once: "What stack are we building in?" For an empty folder, recommend: **Next.js** for anything with accounts, data or secrets, **React + Vite** for an interactive app with no server of its own (a tool, a game, a prototype), **Astro** for a content site (blog, portfolio, docs), **plain HTML/CSS** for a simple brochure site. Then follow that stack's guide, including its "Starting from nothing". Use `preferred_stack` from the profile as the tiebreaker
 
 Never assume. State the stack explicitly: "We're building this in Next.js 16, App Router" or "Plain HTML/CSS, no framework."
 

@@ -116,6 +116,8 @@ These are what make Schwiftyy worth installing. Every v1 requirement maps to a p
 | ID | Requirement |
 |----|-------------|
 | BUILD-05 | Build mode detects Next.js (`next` in package.json or `next.config.*`) and follows `schwiftyy/stacks/nextjs.md`: version-aware (15/16), server-first, Server Actions with validation, `NEXT_PUBLIC_` secret warnings, `npm run build` before a phase is done. Recommends Next.js for empty-folder apps |
+| BUILD-06 | Build mode detects React + Vite (`react` and `vite` in package.json) and follows `schwiftyy/stacks/react-vite.md`: browser-only mental model, `VITE_` vars are public (secrets need a backend), `react-router` routing, fetch with loading/error states and cleanup, SPA fallback on deploy, `npm run build` before a phase is done |
+| BUILD-07 | Build mode detects Astro (`astro` in package.json or `astro.config.*`) and follows `schwiftyy/stacks/astro.md`: static first, islands with the laziest `client:*` directive, content collections with schemas, `PUBLIC_` vars and `astro:env`, Actions with validation (on-demand + adapter), Astro 7 compiler strictness, `npm run build` before a phase is done |
 
 ### Memory Sync (v2, "Pro")
 

@@ -65,6 +65,12 @@ docs(readme): explain memory rotation
 4. Add it to the menu + routing in `schwiftyy/workflows/entry-workflow.md`
 5. Add it to the README mode table
 
+## Adding a stack
+
+1. `schwiftyy/stacks/<stack>.md`: how to read the project, how to start from nothing (ask before scaffolding), the rules to build by, how to check it works, and a table of beginner mistakes
+2. Add a detection line to Stack Detection in `schwiftyy/workflows/build-workflow.md` that points at the guide
+3. Verify version-specific claims against the framework's current docs or a real project, not memory
+
 ## Adding a specialist
 
 1. `agents/<name>.md`: frontmatter `name: <name>`, a `description`, and a read-only `tools` list. Write it as a plain reporter with a fixed report format; no personality, Schwiftyy does the talking

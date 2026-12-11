@@ -111,6 +111,12 @@ These are what make Schwiftyy worth installing. Every v1 requirement maps to a p
 | PKG-06 | Each command file uses correct frontmatter: `name`, `description`, `allowed-tools`, `argument-hint` |
 | PKG-07 | Command files use thin-command pattern — heavy logic lives in `~/.claude/schwiftyy/workflows/*.md` |
 
+### Stacks (v2)
+
+| ID | Requirement |
+|----|-------------|
+| BUILD-05 | Build mode detects Next.js (`next` in package.json or `next.config.*`) and follows `schwiftyy/stacks/nextjs.md`: version-aware (15/16), server-first, Server Actions with validation, `NEXT_PUBLIC_` secret warnings, `npm run build` before a phase is done. Recommends Next.js for empty-folder apps |
+
 ### Specialist Agents (v2)
 
 | ID | Requirement |

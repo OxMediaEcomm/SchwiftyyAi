@@ -141,7 +141,8 @@ There's no custom model and no server. **Schwiftyy is Claude** (or whatever mode
 - [x] Build + Optimize modes
 - [x] Teach + Chat modes, skill-level aware
 - [x] Two-layer memory with rotation + `/schwiftyy:memory`
-- [ ] More stacks in `build` (React, Next.js, Astro…)
+- [x] Next.js in `build`, with its own stack guide
+- [ ] Full guides for more stacks (React + Vite, Astro…)
 - [x] Tone mode that persists across sessions
 - [x] Bundled specialist agents (security scout, design critic, stress tester)
 - [ ] **Schwiftyy Pro:** extra dimensions (modes), cloud memory sync across machines

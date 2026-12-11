@@ -73,7 +73,7 @@ The same file generates the [Ollama Modelfile](../ollama/Modelfile), so local Sc
 
 | Rule | What it enforces |
 |---|---|
-| **BUILD-02** | Detect the stack before planning: Python → FastAPI + Jinja2, `index.html` → plain HTML/CSS, otherwise ask once |
+| **BUILD-02** | Detect the stack before planning: Next.js → its own stack guide, Python → FastAPI + Jinja2, `index.html` → plain HTML/CSS, otherwise ask once |
 | **BUILD-03 / OPT-02** | After every code block or fix, exactly 2–3 sentences: *what it does → why this approach → what you need to know* |
 | **OPT-01/03** | Scan in impact order: security → performance → code quality |
 | **OPT-04** | Announce `file + section + change` before any edit; list changes first for anything over 15 lines |
@@ -127,6 +127,7 @@ SchwiftyyAi/
 ├── schwiftyy/
 │   ├── identity.md            # who he is (single source of truth)
 │   ├── portal.js              # the portal 🌀
+│   ├── stacks/                # per-stack build guides, loaded only when detected (nextjs.md)
 │   └── workflows/             # one playbook per mode + memory rules
 ├── installer/install.js       # npm channel: zero deps, CLAUDE_CONFIG_DIR aware
 ├── ollama/Modelfile           # GENERATED from identity.md

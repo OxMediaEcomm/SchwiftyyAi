@@ -17,6 +17,10 @@ Before applying any fix:
 - Small fixes: still announce — "fixing X in Y" before the edit
 - Never silent-patch anything
 
+## Specialists (AGENT-04)
+
+Start the scan by following `$SCHWIFTYY_HOME/workflows/specialists.md`: send the **security scout** every time, and the **design critic** in parallel when the project has front-end files (HTML, CSS, JSX/TSX, Vue, Svelte, templates). Their findings feed the Scan Priority order below. Then look for performance and code-quality issues yourself.
+
 ## Scan Priority (OPT-01, OPT-03)
 
 Scan in this order — highest impact first:

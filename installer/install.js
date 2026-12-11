@@ -20,6 +20,8 @@ const HOME_DIR = path.join(CONFIG_DIR, 'schwiftyy');
 const CMD_DIR = path.join(CONFIG_DIR, 'commands', 'schwiftyy');
 const ENTRY_CMD = path.join(CONFIG_DIR, 'commands', 'schwiftyy.md');
 const SETTINGS = path.join(CONFIG_DIR, 'settings.json');
+const AGENTS_SRC = path.join(PKG_ROOT, 'agents');
+const AGENTS_DIR = path.join(CONFIG_DIR, 'agents');
 // Memory lives outside the Claude config dir: Claude Code treats writes there
 // as sensitive and prompts every time, even when a hook approves them.
 const MEMORY_DIR = path.join(os.homedir(), '.schwiftyy', 'memory');
@@ -86,6 +88,23 @@ function cleanLegacy() {
     path.join(CMD_DIR, 'figma-sync.md'),
   ];
   for (const p of strays) if (fileContains(p, 'Schwiftyy Ai')) remove(p);
+}
+
+// The plugin namespaces agents itself (schwiftyy:design-critic). A plain
+// install shares <config>/agents with the user's own agents, so ours get a
+// schwiftyy- prefix in both the file name and the `name:` field.
+const agentFiles = () => (fs.existsSync(AGENTS_SRC) ? fs.readdirSync(AGENTS_SRC).filter((n) => n.endsWith('.md')) : []);
+const agentDest = (name) => path.join(AGENTS_DIR, `schwiftyy-${name}`);
+
+function installAgents() {
+  for (const name of agentFiles()) {
+    const text = render(fs.readFileSync(path.join(AGENTS_SRC, name), 'utf8'));
+    write(agentDest(name), text.replace(/^name: (.+)$/m, 'name: schwiftyy-$1'));
+  }
+}
+
+function removeAgents() {
+  for (const name of agentFiles()) remove(agentDest(name));
 }
 
 // The plugin registers memory-access.js through hooks/hooks.json; an npm
@@ -166,6 +185,7 @@ function install() {
   migrateMemory();
   // Overwrites workflows, identity, portal and hook; memory lives elsewhere.
   copyTree(path.join(PKG_ROOT, 'schwiftyy'), HOME_DIR);
+  installAgents();
   write(path.join(HOME_DIR, 'VERSION'), VERSION + '\n');
   registerHook();
 
@@ -177,6 +197,7 @@ function uninstall() {
   cleanLegacy();
   remove(CMD_DIR);
   remove(ENTRY_CMD);
+  removeAgents();
   editSettings(stripOurHook);
   migrateMemory(); // an old-layout memory folder must survive removing HOME_DIR
   remove(HOME_DIR);

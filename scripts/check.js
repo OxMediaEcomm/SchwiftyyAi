@@ -19,7 +19,7 @@ function walk(dir) {
   });
 }
 
-const shipped = ['commands', 'schwiftyy', 'installer'].flatMap(walk);
+const shipped = ['agents', 'commands', 'schwiftyy', 'installer'].flatMap(walk);
 
 // 1. Nothing shipped may point at a specific machine or at ~/.claude directly.
 const MACHINE_PATH = /[A-Za-z]:[\\/]|\/Users\/|\/home\/|~\/\.claude/;
@@ -39,6 +39,28 @@ for (const f of walk('commands')) {
     if (!new RegExp(`^${key}:`, 'm').test(fm[1])) fail(`${f}: frontmatter missing ${key}`);
   }
   if (!text.includes('${CLAUDE_PLUGIN_ROOT}/schwiftyy')) fail(`${f}: missing the Schwiftyy paths header`);
+}
+
+// 2b. Every specialist agent is valid, read-only, and named after its file.
+const agentNames = walk('agents').filter((f) => f.endsWith('.md')).map((f) => {
+  const text = read(f);
+  const fm = text.match(/^---\n([\s\S]*?)\n---/);
+  const base = path.posix.basename(f, '.md');
+  if (!fm) { fail(`${f}: missing frontmatter`); return base; }
+  const field = (k) => fm[1].match(new RegExp(`^${k}: (.+)$`, 'm'))?.[1]?.trim();
+  if (field('name') !== base) fail(`${f}: name must be "${base}" to match the file name`);
+  if (!field('description')) fail(`${f}: frontmatter missing description`);
+  const tools = (field('tools') || '').split(/,\s*/);
+  if (!field('tools')) fail(`${f}: frontmatter missing tools (specialists must list them)`);
+  for (const t of ['Write', 'Edit', 'NotebookEdit', 'Agent']) if (tools.includes(t)) fail(`${f}: specialists are read-only, remove ${t}`);
+  return base;
+});
+const specialists = read('schwiftyy/workflows/specialists.md');
+for (const n of agentNames) {
+  if (!specialists.includes(`schwiftyy:${n}`) || !specialists.includes(`schwiftyy-${n}`)) fail(`specialists.md: missing both names for agent ${n}`);
+}
+for (const [, n] of specialists.matchAll(/`schwiftyy:([\w-]+)`/g)) {
+  if (!agentNames.includes(n)) fail(`specialists.md: references agent ${n}, but agents/${n}.md doesn't exist`);
 }
 
 // 3. Every file a workflow or command references actually exists.
@@ -96,9 +118,16 @@ try {
   fs.writeFileSync(path.join(cfg, 'schwiftyy', 'memory', 'profile.md'), 'name: Test\n');
   const userHook = { matcher: 'Bash', hooks: [{ type: 'command', command: 'echo mine' }] };
   fs.writeFileSync(path.join(cfg, 'settings.json'), JSON.stringify({ theme: 'dark', hooks: { PreToolUse: [userHook] } }));
+  fs.mkdirSync(path.join(cfg, 'agents'), { recursive: true });
+  fs.writeFileSync(path.join(cfg, 'agents', 'my-agent.md'), '---\nname: my-agent\n---\n'); // the user's own agent
 
   run();
   run(); // re-running must not duplicate the hook
+  for (const n of agentNames) {
+    const p = path.join(cfg, 'agents', `schwiftyy-${n}.md`);
+    if (!fs.existsSync(p)) fail(`install: expected agents/schwiftyy-${n}.md`);
+    else if (!/^name: schwiftyy-/m.test(fs.readFileSync(p, 'utf8'))) fail(`install: agents/schwiftyy-${n}.md name not prefixed`);
+  }
   for (const must of ['commands/schwiftyy.md', 'commands/schwiftyy/build.md', 'schwiftyy/identity.md', 'schwiftyy/portal.js', 'schwiftyy/memory-access.js', 'schwiftyy/VERSION']) {
     if (!fs.existsSync(path.join(cfg, must))) fail(`install: expected ${must}`);
   }
@@ -118,6 +147,8 @@ try {
 
   run('uninstall');
   if (fs.existsSync(path.join(cfg, 'commands/schwiftyy')) || fs.existsSync(path.join(cfg, 'schwiftyy'))) fail('uninstall left files behind');
+  if (agentNames.some((n) => fs.existsSync(path.join(cfg, 'agents', `schwiftyy-${n}.md`)))) fail('uninstall left agents behind');
+  if (!fs.existsSync(path.join(cfg, 'agents', 'my-agent.md'))) fail("uninstall deleted the user's own agent");
   if (!fs.existsSync(path.join(fakeHome, '.schwiftyy', 'memory', 'profile.md'))) fail('uninstall (no --purge) deleted memory');
   const after = JSON.parse(fs.readFileSync(path.join(cfg, 'settings.json'), 'utf8'));
   if (JSON.stringify(after) !== JSON.stringify({ theme: 'dark', hooks: { PreToolUse: [userHook] } })) fail('uninstall: settings.json not restored to the user\'s original');

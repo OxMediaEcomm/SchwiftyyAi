@@ -9,6 +9,7 @@
   },
   "files": [
     "installer/",
+    "agents/",
     "commands/",
     "schwiftyy/"
   ],

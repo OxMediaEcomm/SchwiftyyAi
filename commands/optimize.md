@@ -1,6 +1,6 @@
 ---
 description: Scan your project for issues ordered by impact — security, performance, code quality
-allowed-tools: Read, Write, Edit, Bash, Glob, Grep
+allowed-tools: Read, Write, Edit, Bash, Glob, Grep, Agent
 argument-hint: "[path]"
 ---
 

@@ -1,6 +1,6 @@
 ---
 description: Build something new — describe your goal and Schwiftyy plans then builds it with you
-allowed-tools: Read, Write, Edit, Bash, Glob, Grep
+allowed-tools: Read, Write, Edit, Bash, Glob, Grep, Agent
 argument-hint: "<what do you want to build?>"
 ---
 

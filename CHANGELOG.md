@@ -4,6 +4,10 @@ All notable changes to Schwiftyy. Format loosely follows [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-11
+
+The whole v2 roadmap, free: Schwiftyy remembers your tone, brings specialists, knows four stacks, syncs across machines and works for teams.
+
 ### Added
 - **React + Vite and Astro in build mode.** Each gets its own stack guide (`schwiftyy/stacks/react-vite.md`, `schwiftyy/stacks/astro.md`), checked against Vite 8, React 19.3, React Router 8 and Astro 7. React + Vite: everything ships to the browser, so `VITE_` vars are never secrets, `react-router` imports, fetches with loading/error states and cleanup, SPA fallback rules per host. Astro: static first, islands with the laziest `client:*` directive, content collections with schemas, `astro:env`, Actions, and the Astro 7 compiler's stricter markup. Empty folders now get a recommendation across all four stacks
 - **Four new dimensions.** `/schwiftyy:debug` (reproduce, root cause, prove the fix, teach the method), `/schwiftyy:roast` (all three specialists, a rubric-graded report card, read-only), `/schwiftyy:ship` (pre-launch BLOCK/WARN/PASS/NOT CHECKED gate, legal items only when they apply), `/schwiftyy:deploy` (host by stack, GitHub, env var list, verified live URL, custom domain; asks before anything public, never touches secrets). All in the portal menu

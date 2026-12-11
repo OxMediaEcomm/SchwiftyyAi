@@ -10,7 +10,10 @@ flowchart TB
         P["profile.md<br>name · skill level · stack · tone"]
         GL["global.md<br>cross-project patterns · project list"]
     end
-    subgraph L ["📁 Per project · ./.schwiftyy/"]
+    subgraph T ["👥 Team · ./.schwiftyy/team.md (committed)"]
+        TM["conventions · decisions · heads up"]
+    end
+    subgraph L ["📁 Per project · ./.schwiftyy/ (private)"]
         PM["memory.md<br>Next Action · Last Session ·<br>Open Threads · Decisions · What Was Taught"]
         AR["memory-archive.md<br>rotated history"]
     end
@@ -47,6 +50,14 @@ Run `/schwiftyy:memory sync` and Schwiftyy connects your global memory folder to
 - If two machines change the same line, local memory is kept and he tells you; running the command again merges both sides with you.
 - He refuses public repos and URLs with passwords or tokens in them.
 - Project memory (`.schwiftyy/` in each project) isn't synced this way; it travels with the project.
+
+## Teams (free)
+
+Run `/schwiftyy:memory team` in a project and Schwiftyy sets up `.schwiftyy/team.md`: the team's conventions, settled decisions, and heads-ups. You commit it like any other file, so everyone gets it on their next `git pull`, and every Schwiftyy on the team follows it. Personal memory stays private.
+
+- The `.gitignore` lines are `.schwiftyy/*` plus `!.schwiftyy/team.md`. An older plain `.schwiftyy/` line hides the team file, so he offers to swap it.
+- He never writes to the team file without asking, never rewrites a teammate's entry, and never puts secrets in it.
+- The specialists get the team's conventions too, so they don't flag your deliberate choices as problems.
 
 ## Rules that keep memory useful instead of bloated
 

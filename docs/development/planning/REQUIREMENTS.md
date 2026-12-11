@@ -126,6 +126,16 @@ These are what make Schwiftyy worth installing. Every v1 requirement maps to a p
 | SYNC-03 | Hooks pull on SessionStart and commit + background-push on Stop; no-op when not set up, never prompt, time out, silent except on conflict |
 | SYNC-04 | Conflicts never lose data: local memory is kept, and the sync command merges both sides with the user's confirmation |
 
+### Teams (v2)
+
+| ID | Requirement |
+|----|-------------|
+| TEAM-01 | A shared `.schwiftyy/team.md` (Conventions, Decisions, Heads Up) committed with the project; personal memory stays private |
+| TEAM-02 | Every command reads the team file first; conventions override defaults, decisions aren't re-litigated, bad conventions are flagged once |
+| TEAM-03 | `/schwiftyy:memory team` creates or shows the team file, optionally seeding conventions from the project |
+| TEAM-04 | `.gitignore` uses `.schwiftyy/*` + `!.schwiftyy/team.md`; a folder-level `.schwiftyy/` line is replaced with confirmation |
+| TEAM-05 | Team file writes need a yes, add rather than rewrite, attribute entries, and never contain secrets |
+
 ### Specialist Agents (v2)
 
 | ID | Requirement |

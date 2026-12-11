@@ -12,7 +12,7 @@ The first name is the plugin install, the second is the npm install. Use whichev
 
 ## Dispatching (AGENT-02)
 
-- Use the Agent tool with the specialist's name. In the prompt give: the project root (or the path the user named), what was built or changed this session if anything, and the stack.
+- Use the Agent tool with the specialist's name. In the prompt give: the project root (or the path the user named), what was built or changed this session if anything, the stack, and the Conventions from `.schwiftyy/team.md` if it exists (so they don't flag the team's deliberate choices as problems).
 - Independent specialists go out **in parallel**, in one message.
 - Say one short line before sending them so the user isn't staring at silence: "Sending the security scout and the design critic in. Back in a sec."
 - **Fallback:** if none of the specialist agents are available, do the same review yourself, in the same order, and say nothing about agents.

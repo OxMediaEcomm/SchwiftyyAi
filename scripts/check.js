@@ -220,6 +220,32 @@ try {
   fs.rmSync(syncTmp, { recursive: true, force: true });
 }
 
+// 9. The .gitignore lines the team workflow writes share team.md and hide everything else.
+const teamTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'schwiftyy-team-'));
+try {
+  const IGNORE_RE = /```\n[ \t]*(\S+)\n[ \t]*(\S+)\n[ \t]*```/;
+  const fromTeam = read('schwiftyy/workflows/team.md').match(IGNORE_RE);
+  const fromInit = read('schwiftyy/workflows/memory-init.md').split('## Step 2')[1]?.match(IGNORE_RE);
+  const ignoreBlock = fromTeam && [null, `${fromTeam[1]}\n${fromTeam[2]}`];
+  if (!fromTeam || !fromInit) fail('team.md / memory-init.md: .gitignore block missing');
+  else if (`${fromInit[1]}\n${fromInit[2]}` !== ignoreBlock[1]) fail('memory-init.md: .gitignore lines differ from team.md');
+  else {
+    execFileSync('git', ['init', '-q'], { cwd: teamTmp });
+    fs.writeFileSync(path.join(teamTmp, '.gitignore'), ignoreBlock[1] + '\n');
+    fs.mkdirSync(path.join(teamTmp, '.schwiftyy'));
+    for (const f of ['team.md', 'memory.md', 'memory-archive.md']) fs.writeFileSync(path.join(teamTmp, '.schwiftyy', f), 'x\n');
+    const ignored = (f) => {
+      try { execFileSync('git', ['check-ignore', '-q', `.schwiftyy/${f}`], { cwd: teamTmp }); return true; } catch { return false; }
+    };
+    if (ignored('team.md')) fail('gitignore: .schwiftyy/team.md would be ignored, so teams could not share it');
+    if (!ignored('memory.md') || !ignored('memory-archive.md')) fail('gitignore: personal memory would be committed');
+  }
+} catch (err) {
+  fail(`team gitignore check threw: ${err.message}`);
+} finally {
+  fs.rmSync(teamTmp, { recursive: true, force: true });
+}
+
 if (failures.length) {
   console.error(`\n✗ ${failures.length} check(s) failed:\n`);
   for (const f of failures) console.error(`  - ${f}`);

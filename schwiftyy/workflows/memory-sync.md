@@ -32,6 +32,8 @@ Check privacy before any push:
 
 ## Step 4a: First machine
 
+Write `$SCHWIFTYY_MEMORY/.gitattributes` containing `* -text` first, so every machine gets the files byte-for-byte (otherwise Windows git setups rewrite line endings). Then:
+
 ```bash
 git -C "$SCHWIFTYY_MEMORY" init -b main
 git -C "$SCHWIFTYY_MEMORY" add -A

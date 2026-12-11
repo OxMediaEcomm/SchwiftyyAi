@@ -10,6 +10,7 @@ Schwiftyy is plain Markdown instructions, one zero-dependency installer, and a c
 |---|---|---|
 | Commands | `commands/*.md` | **Thin.** Frontmatter + the paths header + "follow this workflow". |
 | Workflows | `schwiftyy/workflows/*.md` | All mode behavior goes here. |
+| Specialists | `agents/*.md` | Read-only subagents. `name` matches the file, `tools` never includes Write/Edit. They report; Schwiftyy talks. |
 | Identity | `schwiftyy/identity.md` | Voice, tone, banned phrases. Also generates `ollama/Modelfile`. |
 | Installer | `installer/install.js` | npm channel only. Node built-ins only, no dependencies, ever. |
 | Plugin | `.claude-plugin/` | Manifest + marketplace. Version must match `package.json`. |
@@ -63,5 +64,12 @@ docs(readme): explain memory rotation
 3. Add per-mode voice calibration to `schwiftyy/identity.md` (then `npm run build:modelfile`)
 4. Add it to the menu + routing in `schwiftyy/workflows/entry-workflow.md`
 5. Add it to the README mode table
+
+## Adding a specialist
+
+1. `agents/<name>.md`: frontmatter `name: <name>`, a `description`, and a read-only `tools` list. Write it as a plain reporter with a fixed report format; no personality, Schwiftyy does the talking
+2. Add a row with both names (`schwiftyy:<name>` and `schwiftyy-<name>`) to `schwiftyy/workflows/specialists.md`
+3. Say when it gets dispatched in the mode workflow that uses it
+4. `npm run check` validates the frontmatter, the read-only rule, the names, and the install/uninstall round trip
 
 Welcome to C-420. 🌿

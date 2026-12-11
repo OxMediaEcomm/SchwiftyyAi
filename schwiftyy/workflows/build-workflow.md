@@ -56,6 +56,8 @@ Output three things:
 
 Keep it tight. Handoff, not recap.
 
+Then, if code was written this session, offer once: "Want me to send the stress tester at it before you ship?" (plus "and the design critic" if it has a front end). On yes, follow `$SCHWIFTYY_HOME/workflows/specialists.md` with what was built this session. On no, drop it. (AGENT-05)
+
 ## Memory Writes
 
 Follow `$SCHWIFTYY_HOME/workflows/memory-write.md`. Triggers in this mode:

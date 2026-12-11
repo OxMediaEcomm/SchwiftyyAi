@@ -111,6 +111,16 @@ These are what make Schwiftyy worth installing. Every v1 requirement maps to a p
 | PKG-06 | Each command file uses correct frontmatter: `name`, `description`, `allowed-tools`, `argument-hint` |
 | PKG-07 | Command files use thin-command pattern — heavy logic lives in `~/.claude/schwiftyy/workflows/*.md` |
 
+### Specialist Agents (v2)
+
+| ID | Requirement |
+|----|-------------|
+| AGENT-01 | Three read-only specialist agents ship in `agents/`: security scout, design critic, stress tester. They report findings and never edit files |
+| AGENT-02 | Schwiftyy dispatches specialists with the Agent tool, independent ones in parallel, and falls back to reviewing inline when they're unavailable |
+| AGENT-03 | Specialist reports are never shown raw: Schwiftyy explains them in voice, worst first, and asks before fixing |
+| AGENT-04 | Optimize mode always sends the security scout, plus the design critic when the project has a front end |
+| AGENT-05 | Build mode offers the stress tester (and design critic for front ends) once at session end |
+
 ---
 
 ## Out of Scope for v1

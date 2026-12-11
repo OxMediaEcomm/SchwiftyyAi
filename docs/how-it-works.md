@@ -107,6 +107,14 @@ frames 9–12   a silhouette inside       |~(~)~|
 frames 13–16  he steps out. portal closes. leaf.
 ```
 
+## ⑥ Specialists
+
+[`agents/`](../agents) holds three read-only subagents: **security scout**, **design critic** and **stress tester**. Each one runs in its own context, reads the project, and returns a short ranked report. None of them can edit files.
+
+[`specialists.md`](../schwiftyy/workflows/specialists.md) decides when they go out (optimize always sends the scout, build offers the stress tester at the end) and how their reports reach you: Schwiftyy translates them, worst first, and asks before fixing. If the agents aren't available he does the same review himself.
+
+The plugin names them `schwiftyy:security-scout` etc.; the npm installer copies them to `agents/schwiftyy-security-scout.md` so they never collide with your own agents, and uninstall removes only those three files.
+
 ## Repo map
 
 ```text
@@ -114,6 +122,7 @@ SchwiftyyAi/
 ├── .claude-plugin/
 │   ├── plugin.json            # makes this repo a Claude Code plugin
 │   └── marketplace.json       # …and its own marketplace
+├── agents/                    # read-only specialists: security scout, design critic, stress tester
 ├── commands/                  # /schwiftyy:portal, :build, :optimize, :teach, :chat, :memory
 ├── schwiftyy/
 │   ├── identity.md            # who he is (single source of truth)

@@ -1,17 +1,10 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.0
-milestone_name: milestone
+milestone: v2
+milestone_name: post-launch roadmap
 status: executing
-stopped_at: Completed 05-teach-chat-modes-05-03-PLAN.md
-last_updated: "2026-04-16T22:45:00.000Z"
-last_activity: 2026-04-16
-progress:
-  total_phases: 7
-  completed_phases: 4
-  total_plans: 12
-  completed_plans: 12
-  percent: 100
+last_updated: "2026-12-10"
+last_activity: 2026-12-10
 ---
 
 # Project State
@@ -21,16 +14,13 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-14)
 
 **Core value:** A Claude Code skill that teaches beginner vibe coders while building alongside them — with a Rick & Morty-style Cannaboidian character and two-layer memory that makes it smarter every session
-**Current focus:** Phase 05 — Teach & Chat Modes (complete)
+**Current focus:** v2 roadmap. v1 (phases 1-7) shipped in 0.1.0; latest release 0.3.0
 
 ## Current Position
 
-Phase: 6
-Plan: Not started
-Status: Ready to execute
-Last activity: 2026-04-16
-
-Progress: [░░░░░░░░░░] 0%
+v1: complete, all 7 phases.
+v2: tone persistence (PR #5), specialist agents (PR #6) and Next.js (PR #7) in review. Pro and Teams being scoped. See ROADMAP.md "v2 (post-launch)".
+Last activity: 2026-12-10
 
 ## Performance Metrics
 
@@ -62,7 +52,7 @@ Progress: [░░░░░░░░░░] 0%
 - Init: Portal animation uses raw ANSI escapes with zero npm dependencies — self-contained script
 - Init: Installer merges into `~/.claude/rules/` — never overwrites existing user rule files
 - Init: Memory capped at 80 lines per project; rotation to `memory-archive.md` is automatic
-- [Phase 03-character-identity]: Tone Mode is session-level instruction compliance only — no JS state, no memory writes, no persistence
+- [Superseded in v2 by persistent tone, PR #5] [Phase 03-character-identity]: Tone Mode is session-level instruction compliance only: no JS state, no memory writes, no persistence
 - [Phase 03-character-identity]: Identical Tone Mode block wording across all 6 command files ensures consistent LLM behavior regardless of which command fires
 
 ### Pending Todos

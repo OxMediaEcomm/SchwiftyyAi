@@ -4,13 +4,13 @@
 
 ## Requirement
 
-<!-- e.g. BUILD-05 (added to .planning/REQUIREMENTS.md) -->
+<!-- e.g. BUILD-05 (added to docs/development/planning/REQUIREMENTS.md) -->
 
 ## Checklist
 
 - [ ] Command files are still thin (logic lives in `schwiftyy/workflows/`)
 - [ ] No new runtime dependencies
-- [ ] `node bin/install.js --dry-run` runs clean
+- [ ] `npm run check` passes (paths, frontmatter, agents, Modelfile, install/uninstall round trip)
 - [ ] Tried it in Claude Code; transcript/screenshot below
 - [ ] No "Certainly!", "Great question!", or "I'd be happy to help" anywhere Schwiftyy speaks
 - [ ] Portal frames are still ≤ 40 columns (if touched)

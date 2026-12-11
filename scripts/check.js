@@ -22,7 +22,8 @@ function walk(dir) {
 const shipped = ['agents', 'commands', 'schwiftyy', 'installer'].flatMap(walk);
 
 // 1. Nothing shipped may point at a specific machine or at ~/.claude directly.
-const MACHINE_PATH = /[A-Za-z]:[\\/]|\/Users\/|\/home\/|~\/\.claude/;
+// A drive letter must stand alone, so URLs like http:// don't count as C:/.
+const MACHINE_PATH = /(?<![A-Za-z])[A-Za-z]:[\\/]|\/Users\/|\/home\/|~\/\.claude/;
 for (const f of shipped) {
   if (f.startsWith('installer/')) continue; // the installer legitimately names these
   read(f).split('\n').forEach((line, i) => {

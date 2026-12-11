@@ -7,7 +7,7 @@ Schwiftyy remembers on two layers, both as **plain Markdown files you can open a
 ```mermaid
 flowchart TB
     subgraph G ["🌐 Global (you, across every project)"]
-        P["profile.md<br>name · skill level · stack"]
+        P["profile.md<br>name · skill level · stack · tone"]
         GL["global.md<br>cross-project patterns · project list"]
     end
     subgraph L ["📁 Per project · ./.schwiftyy/"]
@@ -30,6 +30,8 @@ Schwiftyy can read and write these two folders without asking you every time. A 
 ## How it behaves
 
 **First run ever:** he asks three questions, one at a time (your name, beginner/intermediate, what you usually build), and never asks again.
+
+**Chill or Pro sticks:** switch tone once and it's saved as `tone:` in `profile.md`, so every later session starts that way. Say "pro mode for now" to switch without saving.
 
 **First run in a project:** he creates `.schwiftyy/memory.md` and, if it's a git repo, offers to add `.schwiftyy/` to your `.gitignore`.
 

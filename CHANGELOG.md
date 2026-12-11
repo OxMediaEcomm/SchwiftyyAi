@@ -2,6 +2,12 @@
 
 All notable changes to Schwiftyy. Format loosely follows [Keep a Changelog](https://keepachangelog.com).
 
+## [Unreleased]
+
+### Added
+- **Tone mode persists.** Switching to Pro or Chill saves `tone:` in `~/.schwiftyy/memory/profile.md`, and every command starts in the saved mood. "Pro mode for now" switches without saving. `/schwiftyy:memory` shows the saved tone
+- The save rules live in a new `## Tone Memory` section of `identity.md`, left out of the Ollama Modelfile (local Schwiftyy has no memory)
+
 ## [0.3.0] - 2026-11-20
 
 Schwiftyy finally sounds like a burned-out interdimensional genius instead of a hype bro.

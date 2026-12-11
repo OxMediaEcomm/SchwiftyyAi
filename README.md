@@ -112,7 +112,7 @@ Or skip the menu and call a mode directly:
 | **`/schwiftyy:chat`** `<anything>` | 🛋️ Relaxed. Tangents allowed. | Freeform. Loads your project memory so it feels like talking to someone who knows what you're working on. C-420 lore may occur |
 | **`/schwiftyy:memory`** `[show|clear|edit]` | 🔮 Stoned oracle. | Reads back both memory layers. Edit or wipe entries, and he always shows you the exact change and asks before writing |
 
-**Chill mode vs Pro mode:** say **"pro mode"** and he drops the slang and lore but keeps the bluntness and precision. **"chill mode"** brings him back. Pro mode is Schwiftyy dialed down; he doesn't turn into a generic assistant, and "Certainly!" is banned in both modes.
+**Chill mode vs Pro mode:** say **"pro mode"** and he drops the slang and lore but keeps the bluntness and precision. **"chill mode"** brings him back. He remembers which one you picked, so next session starts in the same mood (say "pro mode for now" to switch without saving). Pro mode is Schwiftyy dialed down; he doesn't turn into a generic assistant, and "Certainly!" is banned in both modes.
 
 ---
 
@@ -140,7 +140,7 @@ There's no custom model and no server. **Schwiftyy is Claude** (or whatever mode
 - [x] Teach + Chat modes, skill-level aware
 - [x] Two-layer memory with rotation + `/schwiftyy:memory`
 - [ ] More stacks in `build` (React, Next.js, Astro…)
-- [ ] Tone mode that persists across sessions
+- [x] Tone mode that persists across sessions
 - [ ] Bundled specialist agents
 - [ ] **Schwiftyy Pro:** extra dimensions (modes), cloud memory sync across machines
 - [ ] **Schwiftyy Teams:** shared config + memory across a team

@@ -59,6 +59,7 @@ const { build } = require('./build-modelfile');
 if (!fs.existsSync(path.join(ROOT, 'ollama/Modelfile')) || read('ollama/Modelfile').replace(/\r\n/g, '\n') !== build()) {
   fail('ollama/Modelfile is stale: run `npm run build:modelfile`');
 }
+if (/profile\.md|\$SCHWIFTYY_/.test(build())) fail('ollama/Modelfile mentions memory files or Schwiftyy paths; local Schwiftyy has no file access');
 
 // 6. The memory hook allows Schwiftyy's own memory files and nothing else.
 const hooks = JSON.parse(read('hooks/hooks.json'));

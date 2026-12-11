@@ -10,6 +10,8 @@ Schwiftyy has three specialist agents. They work in their own context, read the 
 
 The first name is the plugin install, the second is the npm install. Use whichever appears in your list of available agents.
 
+Used by: optimize (scout + critic), build (stress tester at the end), roast (all three), ship (scout, plus stress tester).
+
 ## Dispatching (AGENT-02)
 
 - Use the Agent tool with the specialist's name. In the prompt give: the project root (or the path the user named), what was built or changed this session if anything, the stack, and the Conventions from `.schwiftyy/team.md` if it exists (so they don't flag the team's deliberate choices as problems).

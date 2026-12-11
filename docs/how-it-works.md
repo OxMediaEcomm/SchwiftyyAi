@@ -125,7 +125,7 @@ SchwiftyyAi/
 │   ├── plugin.json            # makes this repo a Claude Code plugin
 │   └── marketplace.json       # …and its own marketplace
 ├── agents/                    # read-only specialists: security scout, design critic, stress tester
-├── commands/                  # /schwiftyy:portal, :build, :optimize, :teach, :chat, :memory
+├── commands/                  # /schwiftyy:portal, :build, :optimize, :teach, :chat, :debug, :roast, :ship, :deploy, :memory
 ├── schwiftyy/
 │   ├── identity.md            # who he is (single source of truth)
 │   ├── portal.js              # the portal 🌀

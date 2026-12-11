@@ -42,6 +42,16 @@ for (const f of walk('commands')) {
   if (!text.includes('${CLAUDE_PLUGIN_ROOT}/schwiftyy')) fail(`${f}: missing the Schwiftyy paths header`);
 }
 
+// 2a. Every mode is reachable from the portal menu, with routing and a voice.
+const entry = read('schwiftyy/workflows/entry-workflow.md');
+const identity = read('schwiftyy/identity.md');
+for (const f of walk('commands')) {
+  const mode = path.posix.basename(f, '.md');
+  if (mode === 'portal') continue;
+  if (!entry.includes(`[${mode}]`) || !entry.includes(`/schwiftyy:${mode}`)) fail(`entry-workflow.md: menu or routing missing ${mode}`);
+  if (!identity.includes(`### /schwiftyy:${mode}`)) fail(`identity.md: no voice calibration for ${mode}`);
+}
+
 // 2b. Every specialist agent is valid, read-only, and named after its file.
 const agentNames = walk('agents').filter((f) => f.endsWith('.md')).map((f) => {
   const text = read(f);

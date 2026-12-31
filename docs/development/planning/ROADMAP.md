@@ -143,3 +143,4 @@ v1 shipped as 0.1.0 and has been refined through 0.3.0. v2 work follows the READ
 | Pro: memory sync across machines (free, git-based) | SYNC-01 to SYNC-04 | PR #8 |
 | Pro: extra modes (debug, roast, ship, deploy) | DEBUG/ROAST/SHIP/DEPLOY | PR #10 |
 | Teams: shared team file (free, git-based) | TEAM-01 to TEAM-05 | PR #9 |
+| Council of Schwift Lords (5 debating agents) | COUNCIL-01 to COUNCIL-08 | In progress |

@@ -71,6 +71,10 @@ docs(readme): explain memory rotation
 2. Add a detection line to Stack Detection in `schwiftyy/workflows/build-workflow.md` that points at the guide
 3. Verify version-specific claims against the framework's current docs or a real project, not memory
 
+## Changing the Council
+
+There are exactly five Lords (`agents/lord-*.md`), because five can't tie. To change one, swap a seat; never add a sixth. They're listed in `schwiftyy/workflows/council-workflow.md` instead of `specialists.md`, and get `Read, Grep, Glob` only. The vote rules live in the workflow.
+
 ## Adding a specialist
 
 1. `agents/<name>.md`: frontmatter `name: <name>`, a `description`, and a read-only `tools` list. Write it as a plain reporter with a fixed report format; no personality, Schwiftyy does the talking

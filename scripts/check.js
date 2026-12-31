@@ -66,12 +66,28 @@ const agentNames = walk('agents').filter((f) => f.endsWith('.md')).map((f) => {
   for (const t of ['Write', 'Edit', 'NotebookEdit', 'Agent']) if (tools.includes(t)) fail(`${f}: specialists are read-only, remove ${t}`);
   return base;
 });
-const specialists = read('schwiftyy/workflows/specialists.md');
-for (const n of agentNames) {
-  if (!specialists.includes(`schwiftyy:${n}`) || !specialists.includes(`schwiftyy-${n}`)) fail(`specialists.md: missing both names for agent ${n}`);
+// Council Lords (lord-*) are listed in council-workflow.md, everyone else in specialists.md.
+const isLord = (n) => n.startsWith('lord-');
+const rosters = [
+  { file: 'specialists.md', members: agentNames.filter((n) => !isLord(n)) },
+  { file: 'council-workflow.md', members: agentNames.filter(isLord) },
+];
+for (const { file, members } of rosters) {
+  const text = read(`schwiftyy/workflows/${file}`);
+  for (const n of members) {
+    if (!text.includes(`\`schwiftyy:${n}\``) || !text.includes(`\`schwiftyy-${n}\``)) fail(`${file}: missing both names for agent ${n}`);
+  }
+  for (const [, n] of text.matchAll(/`schwiftyy:([\w-]+)`/g)) {
+    if (!members.includes(n)) fail(`${file}: references agent ${n}, but it isn't one of its agents/*.md`);
+  }
 }
-for (const [, n] of specialists.matchAll(/`schwiftyy:([\w-]+)`/g)) {
-  if (!agentNames.includes(n)) fail(`specialists.md: references agent ${n}, but agents/${n}.md doesn't exist`);
+
+// 2c. Five Lords, so a two-way vote can never tie. They get no shell and no web access.
+const lords = agentNames.filter(isLord);
+if (lords.length !== 5) fail(`the Council needs exactly 5 Lords, found ${lords.length}`);
+for (const n of lords) {
+  const tools = read(`agents/${n}.md`).match(/^tools: (.+)$/m)?.[1];
+  if (tools !== 'Read, Grep, Glob') fail(`agents/${n}.md: Lords get exactly "Read, Grep, Glob", found "${tools}"`);
 }
 
 // 3. Every file a workflow or command references actually exists.

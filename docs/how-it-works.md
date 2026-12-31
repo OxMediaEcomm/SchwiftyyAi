@@ -50,6 +50,7 @@ Each file in [`commands/`](../commands) is a short stub with three parts:
 | `portal` | Bash, Read, Write, Edit, Glob, Grep | Plays the portal, sets up memory |
 | `build`, `teach` | Bash, Read, Write, Edit, Glob, Grep | They write code with you |
 | `optimize` | Bash, Read, Write, Edit, Glob, Grep | Applies fixes (announces each first) |
+| `council` | Bash, Read, Write, Edit, Glob, Grep, Agent, WebFetch, WebSearch | Gathers evidence (live pages too), sends the Lords, carries out what you approve |
 | `chat` | Read, Write, Edit, Glob, Grep | Writes only to its own memory file |
 | `memory` | Bash, Read, Write, Edit | Reads and edits memory, with your confirmation |
 
@@ -115,7 +116,20 @@ frames 13–16  he steps out. portal closes. leaf.
 
 [`specialists.md`](../schwiftyy/workflows/specialists.md) decides when they go out (optimize always sends the scout, build offers the stress tester at the end) and how their reports reach you: Schwiftyy translates them, worst first, and asks before fixing. If the agents aren't available he does the same review himself.
 
-The plugin names them `schwiftyy:security-scout` etc.; the npm installer copies them to `agents/schwiftyy-security-scout.md` so they never collide with your own agents, and uninstall removes only those three files.
+The plugin names them `schwiftyy:security-scout` etc.; the npm installer copies them to `agents/schwiftyy-security-scout.md` so they never collide with your own agents, and uninstall removes only Schwiftyy's own agent files.
+
+### The Council of Schwift Lords
+
+Five more read-only agents, used only by `/schwiftyy:council`. [`council-workflow.md`](../schwiftyy/workflows/council-workflow.md) runs it:
+
+```text
+case file → round 1: five separate arguments → motions → round 2: rebuttals + ballots → tally → you decide
+```
+
+- **No ties.** Five ballots, two outcomes per motion, no abstaining. Three or more options run head to head.
+- **Separate first, then debate.** Round one is blind, so nobody just agrees with the first voice.
+- **Limits on the majority.** Exploitable holes, invented facts and search spam aren't up for a vote.
+- **No web access for the Lords.** Schwiftyy fetches live pages and hands everyone the same evidence.
 
 ## Repo map
 
@@ -124,8 +138,8 @@ SchwiftyyAi/
 ├── .claude-plugin/
 │   ├── plugin.json            # makes this repo a Claude Code plugin
 │   └── marketplace.json       # …and its own marketplace
-├── agents/                    # read-only specialists: security scout, design critic, stress tester
-├── commands/                  # /schwiftyy:portal, :build, :optimize, :teach, :chat, :debug, :roast, :ship, :deploy, :memory
+├── agents/                    # read-only specialists: security scout, design critic, stress tester. plus the five Lords (lord-*.md)
+├── commands/                  # /schwiftyy:portal, :build, :optimize, :teach, :chat, :debug, :roast, :council, :ship, :deploy, :memory
 ├── schwiftyy/
 │   ├── identity.md            # who he is (single source of truth)
 │   ├── portal.js              # the portal 🌀

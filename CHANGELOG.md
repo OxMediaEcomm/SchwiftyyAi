@@ -4,6 +4,10 @@ All notable changes to Schwiftyy. Format loosely follows [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-31
+
+Five egos, one table, no ties: hard calls now get argued out before anything changes.
+
 ### Added
 - **The Council of Schwift Lords.** `/schwiftyy:council` puts a hard decision about security, SEO/GEO or website content in front of five read-only agents: Lockjaw (security), Crawlspace (technical SEO), Echo (AI search), Quill (content) and Nope (skeptic). They argue separately, read each other's arguments, then vote. Five seats, two-way motions and no abstaining mean no ties. Exploitable holes, invented facts and search spam are never put to a vote. Nothing in the project changes until you approve the decree, and client copy stays in the client's voice. `optimize` suggests the Council for big judgment calls. `check.js` enforces exactly five Lords with read-only tools
 

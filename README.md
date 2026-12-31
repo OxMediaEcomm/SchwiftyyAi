@@ -101,6 +101,7 @@ Alright, pick your poison:
   [chat]      just wanna talk? fine
   [debug]     something's broken, let's catch it
   [roast]     full audit, graded. you asked for it
+  [council]   five Lords argue, then vote. big decisions only
   [ship]      is it ready to go live?
   [deploy]    get it out of the garage
   [memory]    see what I remember about you
@@ -116,11 +117,24 @@ Or skip the menu and call a mode directly:
 | **`/schwiftyy:chat`** `<anything>` | 🛋️ Relaxed. Tangents allowed. | Freeform. Loads your project memory so it feels like talking to someone who knows what you're working on. C-420 lore may occur |
 | **`/schwiftyy:debug`** `<the error>` | 🔍 Forensic. Calm. | Gets the exact error → reproduces it → reads the stack trace with you → tests one hypothesis at a time → states the root cause in one sentence → smallest fix → proves it → teaches the lesson. No trying random fixes |
 | **`/schwiftyy:roast`** `[path]` | 🎤 Savage, then sincere. | Sends all three specialists in parallel and hands back a graded report card (Security, Design, Durability, Code quality) with the findings behind every grade and the top 3 fixes. Changes nothing |
+| **`/schwiftyy:council`** `<question>` | ⚖️ Five egos, one table. | The **Council of Schwift Lords** debates your hard calls on **security**, **SEO/GEO** or **website content** in two rounds, then votes. Five seats and two-way motions, so never a tie. You get the tally, the plan, and the losing side's best argument. Nothing changes until you say yes |
 | **`/schwiftyy:ship`** `[url]` | 🛃 Customs inspector. | Pre-launch gate: build, secrets, forms, meta, links, images, accessibility, privacy policy / cookie banner / refunds only when they apply. BLOCK / WARN / PASS / NOT CHECKED, and "ship it" only with zero blockers |
 | **`/schwiftyy:deploy`** `[host]` | 🚀 Flight instructor. | Picks a host for your stack, gets the code on GitHub, lists every env var you need to set, proves the URL answers, walks you through a custom domain. Asks before anything public; never touches your passwords |
 | **`/schwiftyy:memory`** `[show|clear|edit|sync|team]` | 🔮 Stoned oracle. | Reads back both memory layers. Edit or wipe entries, and he always shows you the exact change and asks before writing |
 
 **Specialists:** Schwiftyy brings backup. `optimize` sends a **security scout** (and a **design critic** if you have a front end) to comb the project in parallel, and `build` offers a **stress tester** when you're about to ship. They're read-only: they report, Schwiftyy explains what they found and asks before fixing anything.
+
+**The Council of Schwift Lords:** for decisions too big for one opinion. Say *"let the Council of Schwift Lords discuss"* during a session, or run `/schwiftyy:council`.
+
+| Lord | Fights for |
+|---|---|
+| **Lockjaw** | Security. Who can abuse this, and can we undo it? |
+| **Crawlspace** | Technical SEO. Can search engines reach it and read it? |
+| **Echo** | GEO. Can AI assistants find you and quote you correctly? |
+| **Quill** | Content. Is it true, useful, and still in the client's voice? |
+| **Nope** | Doing less. What if we did a tenth of this? |
+
+They can't vote to ignore an exploitable hole, invent facts, or spam search engines. A session is ten agent runs, so save it for the big stuff.
 
 **Chill mode vs Pro mode:** say **"pro mode"** and he drops the slang and lore but keeps the bluntness and precision. **"chill mode"** brings him back. He remembers which one you picked, so next session starts in the same mood (say "pro mode for now" to switch without saving). Pro mode is Schwiftyy dialed down; he doesn't turn into a generic assistant, and "Certainly!" is banned in both modes.
 
@@ -155,6 +169,7 @@ There's no custom model and no server. **Schwiftyy is Claude** (or whatever mode
 - [x] Bundled specialist agents (security scout, design critic, stress tester)
 - [x] Memory sync across machines through your own private git repo (free, no server)
 - [x] Extra dimensions: `debug`, `roast`, `ship`, `deploy` modes
+- [x] The Council of Schwift Lords: five agents that debate and vote on security, SEO/GEO and content
 - [x] Teams: a shared `.schwiftyy/team.md` your whole team commits and follows (free)
 
 Got an idea? [Open a portal request](../../issues/new/choose).

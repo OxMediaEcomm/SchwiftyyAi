@@ -153,6 +153,19 @@ These are what make Schwiftyy worth installing. Every v1 requirement maps to a p
 | DEPLOY-02 | Host recommended by stack, with a warning when the app writes to local files on a serverless host |
 | DEPLOY-03 | Env vars are listed by name for the user to set; Schwiftyy never asks for or stores secrets; "live" means a verified 200 |
 
+### Council of Schwift Lords
+
+| ID | Requirement |
+|----|-------------|
+| COUNCIL-01 | `/schwiftyy:council` convenes exactly five read-only Lords (security, technical SEO, GEO, content, skeptic); Schwiftyy chairs without a vote and the user can overrule |
+| COUNCIL-02 | Three dockets: security, search (SEO/GEO), content. All five Lords sit for each, working from one shared case file |
+| COUNCIL-03 | Round one is independent and parallel; round two gives every Lord all five openings before voting |
+| COUNCIL-04 | Ties are impossible: two-way motions, head-to-head for 3+ options, no abstaining, always five ballots (a missing one is retried, then marked as a proxy) |
+| COUNCIL-05 | Exploitable holes, fabricated facts and search spam are never put to a vote |
+| COUNCIL-06 | The decree shows every ballot, the ordered plan, dissent on 3-2 votes, how to measure it, and the unknowns; no invented quotes or ranking promises |
+| COUNCIL-07 | No project changes before a yes; client copy uses the client's voice and only supplied facts, shown before/after |
+| COUNCIL-08 | Optimize offers the Council once for high-impact judgment calls, never for ordinary fixes |
+
 ### Specialist Agents (v2)
 
 | ID | Requirement |

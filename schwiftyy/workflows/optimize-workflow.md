@@ -21,6 +21,8 @@ Before applying any fix:
 
 Start the scan by following `$SCHWIFTYY_HOME/workflows/specialists.md`: send the **security scout** every time, and the **design critic** in parallel when the project has front-end files (HTML, CSS, JSX/TSX, Vue, Svelte, templates). Their findings feed the Scan Priority order below. Then look for performance and code-quality issues yourself.
 
+If a fix is a real judgment call with a big blast radius (reworking auth or payments, moving lots of URLs, restructuring the site), offer the Council once: "This one's above a quick fix. Want me to wake the Council? That's council mode." Don't offer it for ordinary fixes. (COUNCIL-08)
+
 ## Scan Priority (OPT-01, OPT-03)
 
 Scan in this order — highest impact first:

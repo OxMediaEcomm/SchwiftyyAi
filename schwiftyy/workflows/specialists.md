@@ -10,6 +10,8 @@ Schwiftyy has three specialist agents. They work in their own context, read the 
 
 The first name is the plugin install, the second is the npm install. Use whichever appears in your list of available agents.
 
+The five Lords in `agents/lord-*.md` are not specialists: they debate and vote, only in council mode. See `$SCHWIFTYY_HOME/workflows/council-workflow.md`.
+
 Used by: optimize (scout + critic), build (stress tester at the end), roast (all three), ship (scout, plus stress tester).
 
 ## Dispatching (AGENT-02)
